@@ -1,0 +1,111 @@
+client
+
+import java.net.*;
+import java.io.*;
+import java.util.Scanner;
+
+public class Client {
+
+    public static void main(String[] args) {
+
+        try {
+            Socket s = new Socket("localhost", 5000);
+
+            System.out.println("Connected to server!");
+
+            Scanner sc = new Scanner(System.in);
+
+            BufferedReader in = new BufferedReader(
+                new InputStreamReader(s.getInputStream()));
+
+            PrintWriter out = new PrintWriter(
+                s.getOutputStream(), true);
+
+            while (true) {
+
+                System.out.print("Client: ");
+                String msg = sc.nextLine();
+
+                out.println(msg);
+
+                if (msg.equalsIgnoreCase("exit"))
+                    break;
+
+                String reply = in.readLine();
+
+                System.out.println("Server: " + reply);
+
+                if (reply.equalsIgnoreCase("exit"))
+                    break;
+            }
+
+            s.close();
+            sc.close();
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+}
+
+
+
+
+server
+
+
+import java.net.*;
+import java.io.*;
+import java.util.Scanner;
+
+public class Server {
+
+    public static void main(String[] args) {
+
+        try {
+            ServerSocket ss = new ServerSocket(5000);
+
+            System.out.println("Server is waiting for client...");
+
+            Socket s = ss.accept();
+
+            System.out.println("Client connected!");
+
+            Scanner sc = new Scanner(System.in);
+
+            BufferedReader in = new BufferedReader(
+                new InputStreamReader(s.getInputStream()));
+
+            PrintWriter out = new PrintWriter(
+                s.getOutputStream(), true);
+
+            String msg;
+
+            while (true) {
+
+                msg = in.readLine();
+
+                System.out.println("Client: " + msg);
+
+                if (msg.equalsIgnoreCase("exit"))
+                    break;
+
+                System.out.print("Server: ");
+                String reply = sc.nextLine();
+
+                out.println(reply);
+
+                if (reply.equalsIgnoreCase("exit"))
+                    break;
+            }
+
+            s.close();
+            ss.close();
+            sc.close();
+
+        } catch (Exception e) {
+            System.out.println(e);
+        }
+    }
+}
+
