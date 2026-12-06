@@ -1,4 +1,4 @@
-# practical
+# RMI
 
 MyInterface
 
