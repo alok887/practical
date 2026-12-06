@@ -1,111 +1,45 @@
 client
 
-import java.net.*;
 import java.io.*;
-import java.util.Scanner;
+import java.net.*;
 
-public class Client {
+public class RPCClient {
+    public static void main(String[] args) throws Exception {
+        Socket s = new Socket("localhost", 6000);
+        BufferedReader key = new BufferedReader(
+            new InputStreamReader(System.in));
+        BufferedReader in = new BufferedReader(
+            new InputStreamReader(s.getInputStream()));
+        PrintWriter out = new PrintWriter(s.getOutputStream(), true);
 
-    public static void main(String[] args) {
+        System.out.print("You: ");
+        out.println(key.readLine());
+        System.out.println(in.readLine());
 
-        try {
-            Socket s = new Socket("localhost", 5000);
-
-            System.out.println("Connected to server!");
-
-            Scanner sc = new Scanner(System.in);
-
-            BufferedReader in = new BufferedReader(
-                new InputStreamReader(s.getInputStream()));
-
-            PrintWriter out = new PrintWriter(
-                s.getOutputStream(), true);
-
-            while (true) {
-
-                System.out.print("Client: ");
-                String msg = sc.nextLine();
-
-                out.println(msg);
-
-                if (msg.equalsIgnoreCase("exit"))
-                    break;
-
-                String reply = in.readLine();
-
-                System.out.println("Server: " + reply);
-
-                if (reply.equalsIgnoreCase("exit"))
-                    break;
-            }
-
-            s.close();
-            sc.close();
-
-        } catch (Exception e) {
-            System.out.println(e);
-        }
+        s.close();
     }
 }
-
-
-
 
 server
 
-
-import java.net.*;
 import java.io.*;
-import java.util.Scanner;
+import java.net.*;
 
-public class Server {
+public class RPCServer {
+    public static void main(String[] args) throws Exception {
+        ServerSocket ss = new ServerSocket(6000);
+        System.out.println("RPC Server started");
+        Socket s = ss.accept();
 
-    public static void main(String[] args) {
+        BufferedReader in = new BufferedReader(
+            new InputStreamReader(s.getInputStream()));
+        PrintWriter out = new PrintWriter(s.getOutputStream(), true);
 
-        try {
-            ServerSocket ss = new ServerSocket(5000);
+        String msg = in.readLine();
+        System.out.println("Client: " + msg);
+        out.println("Server received: " + msg);
 
-            System.out.println("Server is waiting for client...");
-
-            Socket s = ss.accept();
-
-            System.out.println("Client connected!");
-
-            Scanner sc = new Scanner(System.in);
-
-            BufferedReader in = new BufferedReader(
-                new InputStreamReader(s.getInputStream()));
-
-            PrintWriter out = new PrintWriter(
-                s.getOutputStream(), true);
-
-            String msg;
-
-            while (true) {
-
-                msg = in.readLine();
-
-                System.out.println("Client: " + msg);
-
-                if (msg.equalsIgnoreCase("exit"))
-                    break;
-
-                System.out.print("Server: ");
-                String reply = sc.nextLine();
-
-                out.println(reply);
-
-                if (reply.equalsIgnoreCase("exit"))
-                    break;
-            }
-
-            s.close();
-            ss.close();
-            sc.close();
-
-        } catch (Exception e) {
-            System.out.println(e);
-        }
+        s.close();
+        ss.close();
     }
 }
-
