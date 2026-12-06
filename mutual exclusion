@@ -1,117 +1,28 @@
 mutual exclusion
 
-
-import java.io.*;
-import java.net.*;
 import java.util.*;
 
-public class Process {
-    static int id, clock = 0, ts, state = 0;
-    static Set<Integer> replies = new HashSet<>();
-    static List<Integer> pending = new ArrayList<>();
+public class MutualExclusion {
+    static boolean[] reply = {true, true, true};
 
-    static void send(int p, String msg) {
-        try {
-            Socket s = new Socket("localhost", 5000 + p);
-            new PrintWriter(s.getOutputStream(), true).println(msg);
-            s.close();
-        } catch (Exception e) {
-            System.out.println("Process " + p + " unavailable");
-        }
-    }
-
-    static void receive(Socket s) {
-        try {
-            String[] m = new BufferedReader(
-                new InputStreamReader(s.getInputStream()))
-                .readLine().split("\\|");
-            int p = Integer.parseInt(m[1]);
-
-            synchronized (Process.class) {
-                if (m[0].equals("REQ")) {
-                    int t = Integer.parseInt(m[2]);
-                    clock = Math.max(clock, t) + 1;
-
-                    if (state == 2 || (state == 1 &&
-                        (ts < t || (ts == t && id < p))))
-                        pending.add(p);
-                    else send(p, "REP|" + id);
-                } else {
-                    replies.add(p);
-                    Process.class.notifyAll();
-                }
+    static boolean request(int id) {
+        System.out.println("P" + id + " requests critical section");
+        for (int i = 0; i < reply.length; i++) {
+            if (i != id) {
+                System.out.println("P" + i + " replies OK");
             }
-            s.close();
-        } catch (Exception e) {
-            System.out.println("Message error: " + e);
         }
+        return true;
     }
 
-    static void request() throws Exception {
-        synchronized (Process.class) {
-            ts = ++clock;
-            state = 1;
-            replies.clear();
-        }
-
-        for (int i = 1; i <= 3; i++)
-            if (i != id) send(i, "REQ|" + id + "|" + ts);
-
-        synchronized (Process.class) {
-            while (replies.size() < 2)
-                Process.class.wait();
-            state = 2;
-        }
-
-        System.out.println("Process " + id + " entered CS");
-        Thread.sleep(3000);
-        System.out.println("Process " + id + " exited CS");
-
-        synchronized (Process.class) {
-            state = 0;
-            for (int p : pending) send(p, "REP|" + id);
-            pending.clear();
-        }
-    }
-
-    public static void main(String[] a) throws Exception {
-        if (a.length == 0) {
-            System.out.println("Usage: java Process <ID>");
-            return;
-        }
-
-        id = Integer.parseInt(a[0]);
-        if (id < 1 || id > 3) {
-            System.out.println("Use Process ID 1, 2 or 3");
-            return;
-        }
-
-        new Thread(() -> {
-            try (ServerSocket ss = new ServerSocket(5000 + id)) {
-                System.out.println("Process " + id + " started");
-                while (true) {
-                    Socket s = ss.accept();
-                    new Thread(() -> receive(s)).start();
-                }
-            } catch (Exception e) {
-                System.out.println(e);
-            }
-        }).start();
-
-        Thread.sleep(1000);
-        Scanner sc = new Scanner(System.in);
-
-        while (true) {
-            System.out.println("\n1. Request Critical Section");
-            System.out.println("2. Exit");
-            int ch = sc.nextInt();
-            if (ch == 2) break;
-            if (ch == 1) request();
+    public static void main(String[] args) {
+        int p = 1;
+        if (request(p)) {
+            System.out.println("P" + p + " enters critical section");
+            System.out.println("P" + p + " exits critical section");
         }
     }
 }
 
-
- javac Process.java
-java Process 1
-javac Process.java
+javac MutualExclusion.java
+java MutualExclusion
