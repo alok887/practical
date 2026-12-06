@@ -1,0 +1,38 @@
+client
+
+import java.rmi.*;
+
+public class RMIClient {
+    public static void main(String[] args) throws Exception {
+        Hello stub = (Hello) Naming.lookup("rmi://localhost/HelloService");
+        System.out.println(stub.sayHello("Student"));
+    }
+}
+
+server
+
+import java.rmi.*;
+import java.rmi.registry.*;
+import java.rmi.server.*;
+
+interface Hello extends Remote {
+    String sayHello(String name) throws RemoteException;
+}
+
+class HelloImpl extends UnicastRemoteObject implements Hello {
+    protected HelloImpl() throws Exception {
+        super();
+    }
+
+    public String sayHello(String name) {
+        return "Hello " + name + " from RMI Server";
+    }
+}
+
+public class RMIServer {
+    public static void main(String[] args) throws Exception {
+        LocateRegistry.createRegistry(1099);
+        Naming.rebind("HelloService", new HelloImpl());
+        System.out.println("RMI Server ready");
+    }
+}
