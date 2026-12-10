@@ -1,0 +1,15 @@
+implement bag of words model
+
+from sklearn.feature_extraction.text import CountVectorizer
+
+documents = [
+    "Cloud computing is useful",
+    "Data analysis is useful"
+]
+
+vectorizer = CountVectorizer()
+matrix = vectorizer.fit_transform(documents)
+
+print("Vocabulary:", vectorizer.get_feature_names_out())
+print("Bag of Words Matrix:")
+print(matrix.toarray())
