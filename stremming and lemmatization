@@ -1,0 +1,25 @@
+stremming and lemmatization
+
+import nltk
+from nltk.tokenize import word_tokenize
+from nltk.stem import PorterStemmer, WordNetLemmatizer
+
+nltk.download("punkt")
+nltk.download("wordnet")
+
+text = "Students are studying studies and running programs."
+
+# 1. Tokenization
+tokens = word_tokenize(text)
+
+# 2. Stemming
+stemmer = PorterStemmer()
+stemmed = [stemmer.stem(word) for word in tokens]
+
+# 3. Lemmatization
+lemmatizer = WordNetLemmatizer()
+lemmatized = [lemmatizer.lemmatize(word) for word in tokens]
+
+print("Original:", tokens)
+print("Stemmed:", stemmed)
+print("Lemmatized:", lemmatized)
