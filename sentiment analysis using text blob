@@ -1,0 +1,24 @@
+sentiment analysis using text blob
+
+from textblob import TextBlob
+
+posts = [
+    "The new cloud service is excellent",
+    "The application is slow and frustrating",
+    "The workshop starts at 10 AM"
+]
+
+for post in posts:
+    polarity = TextBlob(post).sentiment.polarity
+
+    if polarity > 0:
+        label = "Positive"
+    elif polarity < 0:
+        label = "Negative"
+    else:
+        label = "Neutral"
+
+    print(post)
+    print("Polarity:", round(polarity, 2))
+    print("Sentiment:", label)
+    print()
