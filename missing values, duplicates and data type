@@ -1,0 +1,26 @@
+missing values, duplicates and data type
+
+import pandas as pd
+
+data = {
+    "user": ["Aman", "Riya", "Aman", "Kabir"],
+    "likes": ["120", "85", "120", None],
+    "text": ["Good session", None, "Good session", "Nice"]
+}
+
+df = pd.DataFrame(data)
+
+# 1. Remove duplicates
+df = df.drop_duplicates()
+
+# 2. Fill missing text
+df["text"] = df["text"].fillna("unknown")
+
+# 3. Convert likes from string -> number
+df["likes"] = pd.to_numeric(df["likes"], errors="coerce")
+
+# 4. Fill missing likes with 0
+df["likes"] = df["likes"].fillna(0)
+
+print(df)
+print(df.dtypes)
