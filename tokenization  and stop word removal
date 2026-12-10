@@ -1,0 +1,22 @@
+tokenization  and stop word removal
+
+import nltk
+from nltk.tokenize import word_tokenize
+from nltk.corpus import stopwords
+
+nltk.download("punkt")
+nltk.download("stopwords")
+
+text = "This is a very useful cloud computing course"
+
+# 1. Tokenization - sentence -> words
+tokens = word_tokenize(text)
+
+# 2. Stop words list
+stop_words = set(stopwords.words("english"))
+
+# 3. Remove stop words
+filtered = [word for word in tokens if word.lower() not in stop_words]
+
+print("Tokens:", tokens)
+print("After stop word removal:", filtered)
