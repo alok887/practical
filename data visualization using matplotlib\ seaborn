@@ -1,0 +1,24 @@
+data visualization using matplotlib\ seaborn
+
+  import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+df = pd.DataFrame({
+    "platform": ["Twitter", "Instagram", "YouTube", "Twitter", "Instagram"],
+    "likes": [120, 250, 180, 90, 300]
+})
+
+# 1. Bar Chart - Matplotlib
+plt.figure(figsize=(7, 4))
+plt.bar(df["platform"], df["likes"])
+plt.title("Social Media Likes")
+plt.xlabel("Platform")
+plt.ylabel("Likes")
+plt.show()
+
+# 2. Count Plot - Seaborn
+plt.figure(figsize=(7, 4))
+sns.countplot(x="platform", data=df)
+plt.title("Number of Records by Platform")
+plt.show()
