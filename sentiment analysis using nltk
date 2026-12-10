@@ -1,0 +1,30 @@
+sentiment analysis using nltk
+
+import nltk
+from nltk.sentiment import SentimentIntensityAnalyzer
+
+nltk.download("vader_lexicon")
+
+sia = SentimentIntensityAnalyzer()
+
+posts = [
+    "I love this new feature!",
+    "This update is terrible.",
+    "The class starts at 10 AM"
+]
+
+for post in posts:
+    scores = sia.polarity_scores(post)
+    compound = scores["compound"]
+
+    if compound >= 0.05:
+        label = "Positive"
+    elif compound <= -0.05:
+        label = "Negative"
+    else:
+        label = "Neutral"
+
+    print(post)
+    print(scores)
+    print("Sentiment:", label)
+    print()
