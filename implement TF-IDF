@@ -1,0 +1,15 @@
+implement TF-IDF
+
+from sklearn.feature_extraction.text import TfidfVectorizer
+
+documents = [
+    "Cloud computing is useful",
+    "Data analysis is useful"
+]
+
+vectorizer = TfidfVectorizer()
+matrix = vectorizer.fit_transform(documents)
+
+print("Features:", vectorizer.get_feature_names_out())
+print("TF-IDF Matrix:")
+print(matrix.toarray())
